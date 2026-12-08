@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Generative AI for Intelligent Territorial Governance – IJCRST</title>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9eaf5;--navy:#0a0f33;--blue:#2563ff;--text:#5a6272;--line:#c6d8e5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:'Josefin Sans',Arial,sans-serif;color:var(--text);letter-spacing:.05em;line-height:1.7;font-size:18px}
+a{color:#1a3fd0}
+.wrap{max-width:1690px;margin:0 auto;padding:0 24px}
+/* top bar */
+.topbar{background:var(--navy);color:#fff;height:62px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.date{background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:9px 18px;border-radius:20px;text-transform:uppercase}
+.loc{font-weight:500;font-size:18px}
+/* header */
+header{position:relative;text-align:center;padding:26px 0 24px}
+.logo{width:72px;height:auto;display:block;margin:0 auto 6px}
+.sitename{color:#2a3470;font-size:20px;line-height:1.3;margin:0 auto;max-width:520px}
+.hright{position:absolute;right:24px;top:60px;display:flex;align-items:center;gap:14px}
+.circ{width:55px;height:55px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:22px;cursor:pointer}
+.submit{background:var(--blue);color:#fff;font-weight:700;font-size:20px;padding:13px 27px;text-decoration:none;font-family:inherit;border:0;cursor:pointer}
+#burger{display:none;position:absolute;left:24px;top:60px}
+/* nav */
+nav{display:flex;justify-content:center;margin-top:26px}
+nav ul{list-style:none;margin:0;padding:0 18px;background:#fff;display:flex;box-shadow:0 2px 8px #0001}
+nav li{position:relative}
+nav li>a{display:flex;align-items:center;gap:6px;padding:23px 17px;color:var(--navy);font-weight:600;font-size:19px;text-decoration:none;white-space:nowrap}
+nav li>a.dd:after{content:"";width:7px;height:7px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);margin-left:3px}
+nav .sub{display:none;position:absolute;top:100%;left:0;background:#fff;min-width:210px;box-shadow:0 8px 18px #0002;z-index:15}
+nav li:hover>.sub,nav li.open>.sub{display:block}
+nav .sub a{display:block;padding:12px 20px;color:var(--navy);text-decoration:none;font-weight:600;font-size:17px;border-top:1px solid #eee}
+nav .sub a:hover,nav li>a:hover{color:var(--blue)}
+#sbar{display:none;max-width:700px;margin:22px auto 0;padding:0 24px}
+#sbar.on{display:block}
+#sbar input{width:100%;padding:13px;font-size:17px;border:1px solid #aac;font-family:inherit}
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:30px;padding-top:70px;align-items:start}
+h1{color:var(--navy);font-size:46px;line-height:1.22;margin:0 0 42px;font-weight:700;letter-spacing:.045em}
+.authors{margin:0 0 24px;font-size:20px}
+.authors b,.abs b,.doi b{font-weight:600}
+.abs{text-align:justify;margin:0 0 22px;font-size:19.5px;line-height:1.75}
+.doi{margin:0 0 14px;font-size:19px}
+.dl{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#fff,#ddd);border:1px solid #ccc;border-radius:4px;padding:7px 20px 7px 9px;text-decoration:none;color:var(--navy);font-weight:600;box-shadow:0 1px 3px #0003}
+.dl i{background:#d32f2f;color:#fff;font-style:normal;font-size:11px;padding:7px 5px;border-radius:2px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 40px}
+.card{background:#f1eefe;border-radius:6px;padding:22px;height:150px;display:flex;align-items:flex-end;justify-content:center;font-weight:700;color:var(--navy);margin-bottom:24px}
+.post{border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:16px}
+.post a,.rel h4 a{color:var(--navy);font-weight:700;text-decoration:none;line-height:1.4;display:block}
+.sec{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;color:var(--navy);margin:50px 0 24px}
+.sec:after{content:"";width:120px;height:2px;background:var(--blue)}
+.relgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rel{border:1px solid var(--line);border-radius:8px;padding:24px}
+.rel h4{font-size:19px;margin:0 0 8px;color:var(--navy);line-height:1.4}
+.rel small{font-size:15px}
+.btn{display:inline-block;background:var(--navy);color:#fff;padding:9px 18px;border-radius:3px;font-weight:600;text-decoration:none;font-size:16px;margin-top:14px}
+/* sidebar */
+aside .widget{border:1px solid var(--line);border-radius:8px;padding:38px 38px 44px;margin-bottom:50px}
+.wt{display:flex;align-items:center;gap:20px;font-size:30px;font-weight:600;color:#5a6a8a;margin:0 0 40px}
+.wt:after{content:"";flex:1;height:2px;background:var(--blue)}
+.sf{display:flex;gap:12px}
+.sf input{flex:1;height:62px;padding:12px;border:0;font-size:17px;min-width:0;font-family:inherit}
+.sf button{background:var(--blue);color:#fff;border:0;padding:0 28px;font-weight:600;font-size:19px;font-family:inherit;cursor:pointer}
+.issn{font-weight:700;font-size:20px;color:#3b4252;padding:28px 0}
+.eb{background:#a9b6c7;color:#fff;font-weight:700;border:0;border-radius:26px;padding:13px 24px;font-family:inherit;font-size:18px;cursor:pointer}
+#panel{display:none;margin-top:16px;font-size:16px}#panel.on{display:block}
+aside ul{list-style:none;padding:0;margin:12px 0 0}aside li{margin:8px 0}
+footer{background:var(--navy);color:#b9c0d9;text-align:center;padding:110px 20px 34px;margin-top:80px;font-size:16px}
+footer div{border-top:1px solid #2a3157;padding-top:30px;max-width:1640px;margin:0 auto}
+mark{background:#ffe066}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:6px;display:none;z-index:50;font-size:16px}
+/* tablet/mobile */
+@media(max-width:1100px){
+ .layout{grid-template-columns:1fr;padding-top:40px}
+ h1{font-size:36px}
+ .hright{position:static;justify-content:center;margin-top:18px}
+ .relgrid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ body{font-size:16px}
+ .loc{font-size:14px}.date{font-size:12px;padding:7px 12px}
+ #burger{display:block;top:30px}
+ .submit{display:none}
+ .hright{position:absolute;right:24px;top:30px;margin:0}
+ .circ{width:42px;height:42px;font-size:18px}
+ #burger{width:42px;height:42px;font-size:18px}
+ .sitename{font-size:15px;max-width:230px}.logo{width:56px}
+ nav{display:none;margin-top:14px;padding:0 24px}nav.on{display:block}
+ nav ul{flex-direction:column;padding:6px 14px}
+ nav .sub{position:static;box-shadow:none;display:none}
+ h1{font-size:28px;margin-bottom:22px}.authors{font-size:17px}.abs{font-size:16.5px}
+ aside .widget{padding:24px}.wt{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="date" id="date">Tue. Dec 8th, 2026</span>
+  <span class="loc">&#9679; International Journal (IJCRST)</span>
+</div></div>
+
+<header>
+  <button class="circ" id="burger" aria-label="Menu">&#9776;</button>
+  <img class="logo" src="logo.png" alt="IJCRST logo">
+  <p class="sitename">International Journal of Computational Research in Science and Technology</p>
+  <div class="hright">
+    <button class="circ" id="searchBtn" aria-label="Search">&#9906;</button>
+    <button class="submit" data-info="Submit Article">Submit Article</button>
+  </div>
+  <nav id="nav"><ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#" data-info="Paper Submission Form">Paper Submission Form</a></li>
+    <li><a href="#" class="dd">Author</a><div class="sub"><a href="#" data-info="Submit Paper">Submit Paper</a><a href="#" data-info="Authors Guidelines">Authors Guidelines</a><a href="#" data-info="Downloads">Downloads</a></div></li>
+    <li><a href="#" data-info="Archive">Archive</a></li>
+    <li><a href="#" class="dd">Editorial Board</a><div class="sub"><a href="#" id="ebLink">Editorial Board</a><a href="#" data-info="Reviewers">Reviewers</a></div></li>
+    <li><a href="#" data-info="Contact Us">Contact Us</a></li>
+  </ul></nav>
+  <div id="sbar"><input id="liveSearch" type="search" placeholder="Search this paper..."></div>
+</header>
+
+<div class="wrap layout" id="top">
+  <main>
+    <h1>Multi-Agent Generative AI for Intelligent Territorial Governance and Evidence-Based Public Decision-Making: A Review</h1>
+    <p class="authors"><b>Authors:</b> Aditya Haribhau Rengade</p>
+    <p class="abs" id="abstract"><b>Abstract:</b> Territorial governance requires public authorities to make connected decisions about infrastructure, transportation, environmental protection, emergency preparedness, public services, and resource allocation. Relevant information is frequently distributed across departments and stored in different formats, making it difficult to understand regional needs completely. Generative artificial intelligence (AI) can summarize documents and communicate analytical findings, while multi-agent systems can divide complex tasks among specialized computational agents. This review examines research on AI-supported public governance, smart-city management, large language models, and multi-agent architectures, and identifies challenges involving fragmented data, unsupported model outputs, agent disagreement, privacy, fairness, traceability, and accountability. Based on this synthesis, it proposes the Evidence-to-Decision Multi-Agent Governance Framework (ED-MAG), a conceptual architecture combining data integration, specialized agents, evidence verification, coordination, recommendation generation, and human approval. The paper also contributes Evidence Confidence Grading (ECG) with a weakest-link rule, a source-independence conflict-resolution protocol, a Decision Authority Boundary separating system support from human decisions, and a failure-mode analysis aligned with the NIST AI Risk Management Framework. An illustrative urban flood-preparedness workflow and a measurable evaluation plan are included. The framework is conceptual: it is not deployed or experimentally validated, and no performance gains are claimed.</p>
+    <p class="doi"><b>DOI:</b> <a href="https://doi.org/10.5281/zenodo.0000000" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.0000000</a></p>
+    <a class="dl" href="Review_Paper_Territorial_Governance_Aditya_Rengade_1.pdfss" download="Review_Paper_Territorial_Governance_Aditya_Rengade.pdf"><i>PDF</i> Download PDF</a>
+    <hr>
+    <div class="card">admin</div>
+    <div class="post"><a href="#" data-info="AI-Based EV Charging Station Load Balancing">AI-Based EV Charging Station Load Balancing: A Comprehensive Review of Data Sensing, Machine Learning Methods, and IoT Integration</a></div>
+    <div class="post"><a href="#" data-info="AI-Driven Intelligent Judicial Case Management System">AI-Driven Intelligent Judicial Case Management System: A Review</a></div>
+    <h3 class="sec" id="related">Related Posts</h3>
+    <div class="relgrid">
+      <div class="rel"><h4>LexiAI: An Explainable Artificial Intelligence Framework for Legal Document Analysis, Case Prediction, and Judicial Decision Support</h4><small>Authors: Assistant Professor R.Jenifer Ranjani</small><br><a class="btn" href="#" data-info="LexiAI">Read more</a></div>
+      <div class="rel"><h4>Emerging trends in Artificial Intelligence, E-commerce, and Commercial Intelligence</h4><small>Authors: Assistant Professor Ms. Ushena</small><br><a class="btn" href="#" data-info="Emerging trends in AI, E-commerce">Read more</a></div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="widget"><h3 class="wt">Search</h3>
+      <form class="sf" id="sform"><input id="q" type="search" aria-label="Search"><button>Search</button></form></div>
+    <div class="widget"><div class="issn">E-ISSN: 3108-0871</div></div>
+    <div class="widget"><button class="eb" id="ebBtn">Editorial Board</button>
+      <div id="panel"><b>Editorial Board</b><ul><li>Editor-in-Chief, IJCRST</li><li>Reviewers: Computer Science &amp; Engineering panel</li></ul></div></div>
+    <div class="widget"><b style="color:#3b4252">Authors</b>
+      <ul><li><a href="#" data-info="Submit Paper">Submit Paper</a></li><li><a href="#" data-info="Authors Guidelines">Authors Guidelines</a></li><li><a href="#" data-info="Downloads">Downloads</a></li></ul></div>
+  </aside>
+</div>
+
+<footer><div>Copyright &copy; 2026 IJCRST | Powered by Desert Theme</div></footer>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+// live date, e.g. "TUE. DEC 8TH, 2026"
+(function(){const d=new Date(),D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],n=d.getDate(),
+ s=(n%10==1&&n!=11)?'st':(n%10==2&&n!=12)?'nd':(n%10==3&&n!=13)?'rd':'th';
+ $('#date').textContent=D[d.getDay()]+'. '+M[d.getMonth()]+' '+n+s+', '+d.getFullYear()})();
+$('#burger').onclick=()=>$('#nav').classList.toggle('on');
+document.querySelectorAll('nav li>a.dd').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const li=a.parentElement,o=li.classList.contains('open');document.querySelectorAll('nav li.open').forEach(x=>x.classList.remove('open'));if(!o)li.classList.add('open')}));
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))document.querySelectorAll('nav li.open').forEach(x=>x.classList.remove('open'))});
+document.querySelectorAll('[data-info]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.info+' – page coming soon')}));
+const panel=$('#panel');
+$('#ebBtn').onclick=()=>panel.classList.toggle('on');
+$('#ebLink').onclick=e=>{e.preventDefault();panel.classList.add('on');$('#ebBtn').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#searchBtn').onclick=()=>{const b=$('#sbar');b.classList.toggle('on');if(b.classList.contains('on'))$('#liveSearch').focus()};
+const abs=$('#abstract'),orig=abs.innerHTML;
+function hl(t){abs.innerHTML=orig;if(!t)return 0;
+ const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi');
+ abs.innerHTML=orig.replace(re,'<mark>$1</mark>');return abs.querySelectorAll('mark').length}
+$('#liveSearch').addEventListener('input',e=>hl(e.target.value.trim()));
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const t=$('#q').value.trim();if(!t)return toast('Enter a search term');
+ const n=hl(t);toast(n?n+' match(es) found in abstract':'No matches for "'+t+'"');if(n)abs.scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body>
+</html>
